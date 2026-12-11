@@ -1,0 +1,4 @@
+interface:
+  display_name: "动画片剪辑"
+  short_description: "将中文口播做成双主角漫画动画，配音、动作、音效按帧对齐，导出横版样片"
+  default_prompt: "用 $cartoon-motion 将我的文案剪成动画片，先交付可播放的 MP4 样片。"

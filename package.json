@@ -1,0 +1,28 @@
+{
+  "name": "cartoon-motion",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Portable two-character animated explainers",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "render": "node scripts/render.cjs",
+    "check": "node scripts/render.cjs --check",
+    "test": "node --test scripts/test.cjs",
+    "doctor": "node scripts/doctor.cjs"
+  },
+  "dependencies": {
+    "@ffmpeg-installer/ffmpeg": "1.1.0",
+    "@remotion/bundler": "4.0.545",
+    "@remotion/renderer": "4.0.545",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "remotion": "4.0.545"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/lwx2008/cartoon-motion-skill.git"
+  }
+}
