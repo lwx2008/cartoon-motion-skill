@@ -1,5 +1,6 @@
 import React from 'react';
 import {Friend,Weight,Spark} from './CartoonActors';
+import {teaching,teachingMotion} from './cartoon-gestures.cjs';
 
 // Shared artwork from the gym character set. Origin at the centre of each face.
 const H=674,W=1332,navy='#192640',ink='#201f29',coral='#ed594a',white='#fffcf2';
@@ -18,14 +19,48 @@ function Mitt({x,y,q=1,t=0,s=1}:any){return <g transform={`translate(${x} ${y}) 
 <path d="M-31-4Q-25-29 3-29Q32-28 35-7Q40 9 27 14Q23 23 12 23Q3 31-8 26Q-25 28-31 13Z" stroke="#7b473d" strokeWidth="4.6" fill="#ffe3be"/>
 <path d="M11 10L12 21M-6 12L-6 23M26 6L26 13" stroke="#bf7963" strokeWidth="3" fill="none" strokeLinecap="round"/></g>}
 
-type Cue='none'|'wave'|'two'|'offer'|'nod'|'lift'|'clock'|'swap';
+type Teaching='point'|'raise'|'steady'|'stop'|'sweep'|'thumb';
+type Cue='none'|'wave'|'two'|'offer'|'nod'|'lift'|'clock'|'swap'|Teaching;
 type Face='neutral'|'ask'|'joy'|'effort'|'worry'|'relief'|'surprise';
 export type Direction={speaker?:'student'|'coach'|'off';gesture?:Cue;emotion?:Face;staged?:'extension'|'dialogue';camera?:'still'|'detail'};
 const clamp=(v:number)=>Math.max(0,Math.min(1,v));
 function ramp(t:number,a:number,b:number){const v=clamp((t-a)/(b-a));return v*v*(3-2*v)}
 const pulse=(t:number,a:number,b:number,c:number,d:number)=>ramp(t,a,b)*(1-ramp(t,c,d));
 
+// The wrist is (0,0). Keep the silhouette legible without arrows or captions.
+const poses:Record<Teaching,{outline:string;folds:string;light:string}>={
+ point:{
+  outline:'M-28 18Q-43 2-32-23L-19-48Q-11-61 1-53L31-91C44-106 62-92 53-77L25-36Q42-34 39-18Q53-12 45 3Q50 16 34 25Q9 42-12 30Z',
+  folds:'M-29-27Q-18-47-6-40L10-30Q23-20 11-10Q6-6-10-15M25-36L18-28M39-18L29-7M45 3L37 10M-8-14Q4-7-2 7',
+  light:'M41-84L19-55M-26-11L-22-20'},
+ raise:{
+  outline:'M-26 20Q-36-6-16-22L11-49Q21-60 31-51Q39-44 29-32L18-21Q43-19 62-38C77-52 88-44 85-33Q99-30 92-15L87-7Q95 8 70 22Q35 44-3 33Z',
+  folds:'M85-33Q70-13 47-8M87-7Q71 8 53 11M-6-14Q9-25 25-20M14-7Q22-3 23 10',
+  light:'M-9-22L17-46M45-21L58-28'},
+ steady:{
+  outline:'M-27 15Q-38-14-13-29L11-40Q25-46 47-42L84-36Q100-32 95-19Q108-9 96 1Q94 13 78 14L35 10L47 23C59 37 40 49 27 38L7 28Q-18 32-27 15Z',
+  folds:'M95-19L53-24M96 1L51-5M35 10L17 8Q8 7 3 13M14-34L13-26',
+  light:'M24-34L41-34L76-28'},
+ stop:{
+  outline:'M-25 24Q-35 16-42 1L-62-33C-69-48-53-59-43-46L-33-34L-34-77C-35-95-16-98-14-78L-11-54L-9-94C-8-112 12-110 12-92L12-55L17-83C21-100 39-94 37-77L33-48L39-65C46-81 62-74 58-57L48-2Q43 27 19 33L-8 33Z',
+  folds:'M-32-32Q-10-24-9-5M-9-31Q9-37 29-30M3-18Q19-22 29-19M-23 11Q-14 18-5 19',
+  light:'M-25-76L-24-50M2-93L2-59M-51-38L-40-20'},
+ sweep:{
+  outline:'M-25 23Q-37-5-18-26L9-62Q21-78 33-69Q40-63 32-50L28-43L75-59Q92-64 92-48Q106-41 95-27Q101-13 84-7Q86 6 69 12L23 31Q-9 44-25 23Z',
+  folds:'M92-48L44-30M95-27L49-11M84-7L46 7M28-43L12-35Q0-30-4-20M2-14Q15-9 14 7',
+  light:'M-14-20L13-55M38-39L74-51'},
+ thumb:{
+  outline:'M-32 22Q-44-10-23-36Q-9-53-7-77C-5-99 20-96 24-74Q27-56 20-41L40-41Q62-41 56-20Q67-9 55 4Q61 18 46 24Q43 38 21 37L-8 33Z',
+  folds:'M20-41Q6-39 8-26Q9-17 24-17H54M21-17Q9-12 17-3Q22 2 32 2H55M26 2Q16 12 30 20L46 24M-16-29Q-2-29-2-12',
+  light:'M4-76Q7-62-1-48M-25-12L-20-21'}
+};
 function Hand({type,amount}:{type:Cue;amount:number}){
+ const art=poses[type as Teaching];
+ if(art)return <g stroke="#743b35" strokeWidth="5.5" strokeLinejoin="round" strokeLinecap="round">
+  <path d={art.outline} fill="#ffe2be"/>
+  <path d={art.folds} fill="none" stroke="#a55d45" strokeWidth="4"/>
+  <path d={art.light} fill="none" stroke="#fff5e1" strokeWidth="5"/>
+ </g>;
  return <g stroke="#743b35" strokeWidth="5.5" strokeLinejoin="round" strokeLinecap="round" fill="#ffe2be">
   {type==='two'?<>
     <path d="M-29 22Q-50 -4 -36 -27L-55 -82C-62 -106 -33 -112 -26 -92L-5 -44L14 -106C21 -128 49 -118 42 -96L27 -39Q55 -28 42 7Q33 32 8 35Q-16 36 -29 22Z"/>
@@ -44,7 +79,33 @@ function Hand({type,amount}:{type:Cue;amount:number}){
   </>}
  </g>
 }
-function Arm({q,amount,type,wave,seat,dx,top,hang,towel}:any){
+// First present the palm, then trace one short movement with the wrist.
+// Keep the elbow close to the sleeve and reserve the centre for the prop.
+function wrist(type:Teaching,p:number){
+ switch(type){
+  case 'point':return [179+12*p,163-23*p,5];
+  case 'raise':return [142+9*p,194-77*p,-7*p];
+  case 'steady':return [141+5*p,127+38*p,3-3*p];
+  case 'stop':return [193+7*p,154-12*p,-3];
+  case 'sweep':return [116+32*p,181-27*p,-18+26*p];
+  case 'thumb':return [183,168-29*p,-8];
+ }
+}
+function Arm({q,amount,type,wave,seat,dx,top,hang,towel,stroke,tight}:any){
+ if(amount>0&&teaching.includes(type)){
+  const [wx,wy,turn]=wrist(type,stroke);
+  const x=117+(wx-117-51*tight)*amount,y=311+(wy-311+45*tight)*amount;
+  const elbowX=134+(Math.min(26,(wx-118)*.4)-29*tight)*amount;
+  const elbowY=280+(Math.min(-6,(wy-222)*.41)+13*tight)*amount;
+  const d='M120 212 Q'+(elbowX-7)+' '+(elbowY+14)+' '+(elbowX+5)+' '+elbowY+' L'+x+' '+y;
+  const open=ramp(amount,.04,.63);
+  return <g transform={'scale('+q+' 1)'} strokeLinejoin="round">
+   <path d={d} stroke="#79463d" strokeWidth="44" fill="none"/>
+   <path d={d} stroke="#ffdbb4" strokeWidth="35" fill="none"/>
+   {open<1&&<Mitt x={x} y={y} t={10} s={Math.min(1,1.55*(1-open))}/>}
+   {open>0&&<g transform={m(x,y,open*(1-.18*tight),turn+23*(1-open))}><Hand type={type} amount={amount}/></g>}
+  </g>
+ }
  const raise=type==='offer'?93:type==='two'?143:175;
  const x=(seat?75:117)*(1-amount)+amount*(type==='offer'?243:type==='two'?294:258);
  const y=(seat?292+top*.44:311+hang)-amount*raise;
@@ -73,7 +134,7 @@ function Legs({seat,lift}:any){
  </g>
 }
 
-function Kid({f,x,y,s,blue,a,lean,slump,look,down,mode,talk,eyes,seat,legs,lift,sweat,gesture,side,amount,towel}:any){
+function Kid({f,x,y,s,blue,a,lean,slump,look,down,mode,talk,eyes,seat,legs,lift,sweat,gesture,side,amount,towel,stroke,tight}:any){
  const top=slump*48,dx=lean*25,hang=seat?0:top*.53;
  const shirt=blue?'#3266c4':'#168d83',edge=blue?'#273c70':'#175452',light=blue?'#6daafb':'#41c8af'
  return <g transform={m(x,y,s)}>
@@ -89,7 +150,7 @@ function Kid({f,x,y,s,blue,a,lean,slump,look,down,mode,talk,eyes,seat,legs,lift,
  <Friend act={mode} ginger={!blue} x={dx+lean*9} y={top+bob(f)} s={1} f={f} angle={a} look={look} down={down} blink={eyes} talk={talk}/>
  <Drop x={156+dx} y={top+34} t={sweat}/>
  {[-1,1].map(q=><Arm key={q} q={q} seat={seat} amount={side===q?amount:0} type={gesture}
-    wave={Math.sin(f*.37)} dx={dx} top={top} hang={hang} towel={towel&&q===1}/>)}
+    wave={Math.sin(f*.37)} dx={dx} top={top} hang={hang} towel={towel&&q===1} stroke={stroke} tight={tight}/>)}
  </g>}
 function Gym(){return <g>
 <defs><linearGradient id="bluewall" x2="0.7" y2="1"><stop stopColor="#b5e5e8"/><stop offset="1" stopColor="#f5f1c9"/></linearGradient>
@@ -188,8 +249,8 @@ function face(emotion:Face|undefined,amp:number){
 }
 const blink=(f:number)=>pulse((f+47)%100,0,2,3,5);
 
-type CastProps={gutter?:{anchor:number;scale:number};f:number;t:number;hit:number;lip:number;cue:Direction;layout:string};
-export function Cast({f,t,hit,lip,cue,layout,gutter}:CastProps){
+type CastProps={gutter?:{anchor:number;scale:number};f:number;t:number;hit:number;lip:number;cue:Direction;layout:string;frames?:number};
+export function Cast({f,t,hit,lip,cue,layout,gutter,frames=90}:CastProps){
  const {gesture:g='none',speaker,emotion,staged}=cue;
  const machine=staged==='extension',swap=machine&&g==='swap',two=g==='two',offer=g==='offer',clock=g==='clock';
  const gym=machine||staged==='dialogue',pair=layout==='duo';
@@ -207,7 +268,9 @@ export function Cast({f,t,hit,lip,cue,layout,gutter}:CastProps){
    :target==='coach'?face(emotion,action):face('neutral',1);
  const studentFace=machine?(swap?{joy:.35,grit:lift*.7,squint:lift}:clock?{joy:.12,drain:.33}:offer?{joy:.9,ask:action*.5,shine:grin}:face(emotion==='effort'?'neutral':emotion,action))
    :target==='student'?face(emotion,action):face('neutral',1);
- const performing=two||g==='wave'||offer;
+ const teachingHand=!machine&&teaching.includes(g);
+ const {amount,stroke}=teachingHand?teachingMotion(t*(frames-1),hit*(frames-1),frames):{amount:action,stroke:0};
+ const performing=teachingHand||two||g==='wave'||offer;
  const player=(blue:boolean)=>{
    const left=swap?!blue:blue,talk=speaker===(blue?'coach':'student')?lip:0;
    const onMachine=machine&&left,rest=swap&&!left;
@@ -219,14 +282,16 @@ export function Cast({f,t,hit,lip,cue,layout,gutter}:CastProps){
    const anchor=pair?(left?sideX:1332-sideX):283;
    const pairSize=gutter?.scale??.82;
    const motion=g==='lift'&&!blue?Math.sin(approach*2*Math.PI)*7:0;
-   const look=machine?(blue?swap?0:12+glance*13-lift*11:clock?-6:-20):(pair&&!left?-14:14);
+   const accent=teachingHand&&gesturing?amount:0;
+   const look=machine?(blue?swap?0:12+glance*13-lift*11:clock?-6:-20):(pair&&!left?-1:1)*(14+5*accent);
    return <Kid blue={blue} f={f+(blue?0:18)} x={gym?stageX:anchor} y={(gym?233+motion:pair?438+(.82-pairSize)*276:366)+headDip*13}
      seat={machine&&(onMachine||rest)} legs={gym} s={gym?.8:pair?pairSize:1.07} lift={onMachine?lift:0}
      talk={talk} eyes={blink(f+(blue?23:0))} look={look} mode={blue?coachFace:studentFace}
-     down={blue?-5*glance+10*lift:clock?15:0} sweat={blue&&clock?tension:0}
-     a={blue?glance*7+headDip*7-(two?action*6:0):offer?-5*action:g==='wave'?-6*action:0}
+     down={accent?(g==='raise'||g==='point'?-7:g==='steady'?6:0)*accent:blue?-5*glance+10*lift:clock?15:0} sweat={blue&&clock?tension:0}
+     a={accent?(pair&&!left?-1:1)*accent*(g==='raise'?-4:g==='steady'?4:2):blue?glance*7+headDip*7-(two?action*6:0):offer?-5*action:g==='wave'?-6*action:0}
      lean={blue?glance*.59:offer?-.47*action:0} slump={blue?tension*.26:0}
-     gesture={gesturing?g:'none'} side={gym||pair?(left?1:-1):1} amount={gesturing?action:0} towel={!blue&&machine&&!swap}/>;
+     gesture={gesturing?g:'none'} side={gym||pair?(left?1:-1):1} amount={gesturing?amount:0}
+     stroke={stroke} tight={pair&&!gutter&&!gym?1:0} towel={!blue&&machine&&!swap}/>;
  };
  return <svg width="100%" height="100%" viewBox="0 0 1332 674" style={{position:'absolute',inset:0}} aria-label="动画片主画人物">
    {gym&&<Gym/>}

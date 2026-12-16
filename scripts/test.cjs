@@ -53,6 +53,40 @@ test('口播一次不比两指，虚设的静止帧不能配落点音',()=>{
   v.shots[0].layers[0].motion[0][1]=0;
   assert.throws(()=>parse('两次',v),/音效/);
 });
+test('手势跟着动词走，口播没有动作时留白，数字和双图不触发两指',()=>{
+ const v=story(),shot=v.shots[0];
+ shot.speaker='coach';
+ for(const [text,gesture] of [
+   ['先看这条线。','point'],['把托盘抬起来。','raise'],['先把它放平。','steady'],
+   ['先不抬。','stop'],['换到另一边。','sweep'],['答对了！','thumb'],
+   ['两个图放在一起。','none'],['只剩两分钟。','none'],['这次做对了吗？','none'],
+   ['还能不能做稳？','none'],['不用停下。','none'],['没有抬起。','none']
+ ]){
+   assert.equal(parse(text,v)[0].comic.gesture,gesture,text);
+   shot.gesture='auto';
+ }
+ shot.speaker='off';
+ assert.equal(parse('先看这里。',v)[0].comic.gesture,'none');
+ shot.speaker='student';
+ for(const gesture of ['point','raise','steady','stop','sweep','thumb','none','nod','wave','offer','two']){
+   shot.gesture=gesture;
+   assert.equal(parse('答对了！',v)[0].comic.gesture,gesture);
+ }
+ shot.gesture='unknown';
+ assert.throws(()=>parse('普通对白。',v),/可选/);
+});
+test('长句只做一次动作，短镜头和切点不闪手，极端落点都能收手',()=>{
+ const {teachingMotion}=require('../assets/cartoon-gestures.cjs');
+ for(const frames of [5,16,30,90,210]){
+   for(const hit of [0,frames/2,frames-1]){
+     const values=Array.from({length:frames},(_,i)=>teachingMotion(i,hit,frames).amount);
+     assert.equal(values[0],0);assert.equal(values.at(-1),0);
+     assert.ok(values.every(x=>x>=0&&x<=1));
+     assert.equal(values.filter((x,i)=>x>0&&values[i-1]===0).length,frames<16?0:1);
+     assert.equal(Math.max(...values),frames<16?0:1);
+   }
+ }
+});
 test('配音按非空行核对，缺一条可定位',t=>{
   const tmp=fs.mkdtempSync(path.join(require('node:os').tmpdir(),'cartoon-voice-'));
   t.after(()=>fs.rmSync(tmp,{recursive:true,force:true}));

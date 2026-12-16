@@ -1,5 +1,6 @@
 'use strict';
 const {chapters,captions,resultHold}=require('./timing.cjs');
+const {gestures,teachingCue}=require('../assets/cartoon-gestures.cjs');
 const sounds=['tap','landing','pencil','finish'];
 const ink='#202434';
 function need(test,msg){if(!test)throw new Error(msg)}
@@ -43,10 +44,11 @@ function parse(text,plan){
  const shots=plan.shots.map((s,i)=>{
  try{
   const text=lines[i];
-  const {chapter,speaker='off',layout='duo',word='',emotion='neutral',gesture='none',camera='still',at=.58}=s;
+  const {chapter,speaker='off',layout='duo',word='',emotion='neutral',gesture:requested='auto',camera='still',at=.58}=s;
+  const gesture=requested==='auto'?(speaker==='off'?'none':teachingCue(text).gesture):requested;
   need(str(chapter)&&/^[\p{L}\p{N}]{2,5}$/u.test(chapter),'章节名应为 2 到 5 个汉字或字母数字');
   choice(speaker,['coach','student','off']);choice(layout,['duo','coach','student','wide','compare']);
-  choice(emotion,['neutral','ask','joy','effort','worry','relief','surprise']);choice(gesture,['none','wave','two','offer','nod']);
+  choice(emotion,['neutral','ask','joy','effort','worry','relief','surprise']);choice(gesture,gestures);
   if(gesture==='two'&&/(?<![零一二三四五六七八九十百千万\d０-９])(?:一|1|１)(?:次|遍|回|组|个|趟)/u.test(text)){
     need(/(?<![零一二三四五六七八九十百千万\d０-９])(?:二|两|2|２)(?:次|遍|回|组|个|趟)/u.test(text),'口播只提到一，不能用 two 比两指。可用 offer、nod 或 none');
   }

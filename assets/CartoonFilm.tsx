@@ -78,7 +78,7 @@ function Scene({shot,lip}:{shot:Shot;lip:number[]}){
    {shot.scene&&<div style={{position:'absolute',...box,transform:detail===1?undefined:'scale('+detail+')'}}>
      <ReferenceScene cartoon viewBox={fit?.viewBox} scene={shot.scene} width={960} height={540} frames={shot.frames}/>
    </div>}
-   {acting&&<Cast gutter={layout.cast} f={absolute} t={clamp(f/Math.max(1,shot.frames-1))} layout={c.layout} cue={c} lip={lip[absolute]??0} hit={c.at??.5}/>}
+   {acting&&<Cast gutter={layout.cast} f={absolute} frames={shot.frames} t={clamp(f/Math.max(1,shot.frames-1))} layout={c.layout} cue={c} lip={lip[absolute]??0} hit={c.at??.5}/>}
    <svg width="1326" height="666" style={{position:'absolute',inset:0}}>
     <rect width="1326" height="666" fill="url(#miniDots)" opacity=".22"/>
     {c.layout==='compare'&&<>
