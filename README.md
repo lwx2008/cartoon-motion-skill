@@ -2,15 +2,19 @@
 
 把一段中文口播做成双人漫画讲解短片。蓝发教练和金橙发学员负责对话，画面里的物件负责把道理讲明白。
 
-**[下载独立版 v0.2.0](https://github.com/lwx2008/cartoon-motion-skill/releases/download/v0.2.0/cartoon-motion-0.2.0.zip)**　·　[豆包工作模式教程](docs/doubao.md)　·　[Codex 教程](docs/codex.md)　·　[26 个动效案例](references/cartoon-motion/README.md)
+**[下载最新版源码 ZIP](https://github.com/lwx2008/cartoon-motion-skill/archive/refs/heads/main.zip)**　·　[旧版 v0.2.0 发行包](https://github.com/lwx2008/cartoon-motion-skill/releases/download/v0.2.0/cartoon-motion-0.2.0.zip)　·　[豆包工作模式教程](docs/doubao.md)　·　[Codex 教程](docs/codex.md)　·　[原有 26 个动效案例](references/cartoon-motion/README.md)　·　[新增 30 个动效分镜](references/cartoon-motion/fitness-j.md)
 
 ![月卡案例。12 次共花 180 元，新增第 13 次后按次合计变成 195 元，月卡才省下 15 元](references/images/month-card.jpg)
 
 *同一页账本，左边多出一次消费，右边月卡价保持不变。上图是随包分镜的实际渲染抽帧。*
 
+## v0.3.0：训练手记
+
+新增 J01–J30 原创图解分镜及一键生成任务目录工具，保留原有 26 例和六种讲解手势。新例子按实际口播重新对时，仍需视觉和声音验片。
+
 ## 第一次用
 
-1. 解压 ZIP，打开里面的 `cartoon-motion` 文件夹。能直接看到 `SKILL.md`、`package.json` 和 `scripts` 就对了。
+1. 解压 ZIP，打开包含技能的文件夹（源码包通常叫 `cartoon-motion-skill-main`）。能直接看到 `SKILL.md`、`package.json` 和 `scripts` 就对了。
 2. 准备 Node.js 22 或更高版本、npm、Chrome / Chromium 和支持简体中文的字体。Windows 有可用的系统普通话语音时，可以直接试跑。也支持自己准备逐句 WAV。
 3. 用能访问本地文件和终端的 Agent 打开这个文件夹，把下面这段发给它。首次安装依赖需要联网。
 

@@ -1,0 +1,14 @@
+'use strict';
+const fs=require('node:fs'),path=require('node:path');
+const {parse}=require('./plan.cjs');
+const [id,dir]=process.argv.slice(2);
+if(!/^J(?:0[1-9]|[12][0-9]|30)$/.test(id||'')||!dir) throw Error('用法: node scripts/fitness-example.cjs J01 jobs/j01');
+const root=path.resolve(__dirname,'..');
+const job=path.resolve(dir);
+if(fs.existsSync(job)) throw Error('任务目录已存在，请使用新目录');
+const j=JSON.parse(fs.readFileSync(path.join(root,'examples','fitness-j',id+'.json'),'utf8'));
+parse(j.script,j.story);
+fs.mkdirSync(job,{recursive:true});
+fs.writeFileSync(path.join(job,'script.txt'),j.script+'\n');
+fs.writeFileSync(path.join(job,'story.json'),JSON.stringify(j.story,null,2)+'\n');
+console.log(id+' '+j.title+' -> '+job);

@@ -105,3 +105,14 @@ test('月卡例子保留原值、增量和结论，单价与合计对应',()=>{
   assert.ok(rows[6].labels.includes('195元')&&rows[6].labels.includes('省15元'));
   assert.equal(shots[6].scene.layers.filter(l=>l.shapes.some(s=>s.kind==='text'&&s.detail==='15')).length,13);
 });
+
+test('30 个训练手记示例均可解析、编译，且编号唯一',()=>{
+ const ids=Array.from({length:30},(_,i)=>'J'+String(i+1).padStart(2,'0'));
+ for(const id of ids){
+  const j=JSON.parse(fs.readFileSync(path.join(__dirname,'../examples/fitness-j',id+'.json'),'utf8'));
+  assert.equal(j.id,id);
+  const out=compile(parse(j.script,j.story),[Buffer.alloc(j.referenceFrames*3200)]);
+  assert.equal(out.props.shots.length,1);
+  assert.ok(out.props.frames>=j.referenceFrames);
+ }
+});
