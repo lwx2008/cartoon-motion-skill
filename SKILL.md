@@ -12,7 +12,7 @@ description: 将中文口播、讲解文案或对话制作成双主角 Q 版漫�
 - 定位本文件所在的技能根目录。另建一个工作区内的空任务目录，例如 `jobs/episode-01`。所有命令在技能根目录运行，任务目录可传绝对路径。
 - 仅复跑随包示例时，复制 [原稿](examples/month-card/script.txt) 和 [分镜](examples/month-card/story.json) 到任务目录，跳到运行步骤。
 - 新文案按自然发言拆行，保存为 UTF-8 的 `script.txt`。给定分行或逐句语音时保持行序。保留内容、数值、单位、人称和结论。不要照搬示例情节。
-- 先看[画面与正反例](references/cartoon-template.md)、[分镜格式](references/format.md)。需要转场、人物反应或数字展示时，按需查阅[动效手册](references/cartoon-motion/README.md)。
+- 先看[画面与正反例](references/cartoon-template.md)、[分镜格式](references/format.md)。需要转场、人物反应或数字展示时，按需查阅[动效手册](references/cartoon-motion/README.md)及[训练手记 J01–J30](references/cartoon-motion/fitness-j.md)。后者为原创可运行分镜示例，不是固定套路；按新稿语义选择、改绘并重新对时。
 
 ## 自己设计每一镜
 
