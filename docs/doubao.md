@@ -6,7 +6,7 @@
 
 ## 先跑随包示例
 
-1. 在电脑上解压 [独立包](https://github.com/lwx2008/cartoon-motion-skill/releases/download/v0.2.0/cartoon-motion-0.2.0.zip)。检查选中的文件夹内直接有 `SKILL.md`，避免多套一层。
+1. 在电脑上解压 [最新版源码 ZIP](https://github.com/lwx2008/cartoon-motion-skill/archive/refs/heads/main.zip)。检查选中的文件夹内直接有 `SKILL.md`，避免多套一层。要使用 J01–J30，请确认 `package.json` 的版本为 0.3.0 或更新，并且有 `scripts/fitness-example.cjs`。
 2. 在豆包桌面端新建工作任务，选择「本地电脑」，将该文件夹设为工作目录。只给这个测试目录的访问范围。若界面没有本地执行选项，使用下文的分工方式。
 3. 复制下面的任务。确认它使用的是本目录的 `scripts/render.cjs`，首次安装只需项目内的 npm 依赖。
 
