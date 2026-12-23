@@ -4,7 +4,7 @@
 
 ## 只试一次
 
-解压 [独立包](https://github.com/lwx2008/cartoon-motion-skill/releases/download/v0.2.0/cartoon-motion-0.2.0.zip)，在 Codex 打开直接包含 `SKILL.md` 的目录。发下面这段即可。这个方法不依赖全局安装。
+解压 [最新版源码 ZIP](https://github.com/lwx2008/cartoon-motion-skill/archive/refs/heads/main.zip)，在 Codex 打开直接包含 `SKILL.md` 的目录。发下面这段即可。这个方法不依赖全局安装。要使用 J01–J30，请确认 `package.json` 的版本为 0.3.0 或更新，并且有 `scripts/fitness-example.cjs`。
 
 > 读取当前目录的 SKILL.md。先在 jobs/demo-01 新建一个任务，复制 examples/month-card 中的 script.txt 和 story.json。检查 Node、安装项目锁定依赖、运行 doctor 和 npm test。使用 scripts/render.cjs 完成 --check、渲染和 --review，回看实际画面并给我 MP4 和验片图。如果目标目录已用过，请换新目录。只处理本项目。
 
